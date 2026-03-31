@@ -121,14 +121,15 @@ def get_captured(board, move_list):
     captured_white = []
     captured_black = []
 
-    for m in move_list:
-        piece = temp.piece_at(m.to_square)
+    for uci in move_list:
+        move = chess.Move.from_uci(uci)
+        piece = temp.piece_at(move.to_square)
         if piece:
             if piece.color == chess.WHITE:
                 captured_black.append(piece)
             else:
                 captured_white.append(piece)
-        temp.push(m)
+        temp.push(move)
 
     piece_order = {
         chess.QUEEN: 0, chess.ROOK: 1, chess.BISHOP: 2,
